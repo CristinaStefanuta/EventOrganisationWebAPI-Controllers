@@ -9,7 +9,7 @@ public class RestService : IRestService
     HttpClient client;
 
 //se va modifica ulterior cu ip-ul si portul corespunzator
-    string BaseUrl = "http://localhost:5296/";
+    string BaseUrl = "http://localhost:5296/api";
     public List<EventTasks> Items { get; private set; }
 
     public RestService()
@@ -23,7 +23,7 @@ public class RestService : IRestService
     public async Task<List<EventTasks>> RefreshDataAsync()
     {
         Items = new List<EventTasks>();
-        Uri uri = new Uri(string.Format(BaseUrl, string.Empty));
+        Uri uri = new Uri($"{BaseUrl}/EventsTasks");
         try
         {
             HttpResponseMessage response = await client.GetAsync(uri);
@@ -43,7 +43,7 @@ public class RestService : IRestService
 
     public async Task SaveEventTasksAsync(EventTasks item, bool isNewItem = true)
     {
-        Uri uri = new Uri(BaseUrl + "api/EventsTasks");
+        Uri uri = new Uri($"{BaseUrl}/EventsTasks");
         try
         {
             string json = JsonConvert.SerializeObject(item);
@@ -72,7 +72,7 @@ public class RestService : IRestService
 
     public async Task DeleteEventTasksAsync(int id)
     {
-        Uri uri = new Uri(string.Format(BaseUrl, id));
+        Uri uri = new Uri($"{BaseUrl}/EventsTasks/{id}");
         try
         {
             HttpResponseMessage response = await client.DeleteAsync(uri);
@@ -90,7 +90,7 @@ public class RestService : IRestService
     public async Task<List<Product>> RefreshProductsAsync()
     {
         List<Product> items = new List<Product>();
-        Uri uri = new Uri($"{BaseUrl}/products"); 
+        Uri uri = new Uri($"{BaseUrl}/Products"); 
 
         try
         {
@@ -119,13 +119,13 @@ public class RestService : IRestService
             if (isNewItem)
             {
                 // POST: api/products
-                Uri uri = new Uri($"{BaseUrl}/products");
+                Uri uri = new Uri($"{BaseUrl}/Products");
                 await client.PostAsync(uri, content);
             }
             else
             {
                 // PUT: api/products/{id}
-                Uri uri = new Uri($"{BaseUrl}/products/{item.ID}");
+                Uri uri = new Uri($"{BaseUrl}/Products/{item.ID}");
                 await client.PutAsync(uri, content);
             }
         }
@@ -140,7 +140,7 @@ public class RestService : IRestService
         try
         {
             // DELETE: api/products/{id}
-            Uri uri = new Uri($"{BaseUrl}/products/{id}");
+            Uri uri = new Uri($"{BaseUrl}/Products/{id}");
             await client.DeleteAsync(uri);
         }
         catch (Exception ex)
@@ -152,7 +152,7 @@ public class RestService : IRestService
     public async Task<List<EventVenue>> RefreshVenuesAsync()
     {
         List<EventVenue> items = new List<EventVenue>();
-        Uri uri = new Uri($"{BaseUrl}/eventvenues"); 
+        Uri uri = new Uri($"{BaseUrl}/EventVenues"); 
 
         try
         {
@@ -180,12 +180,12 @@ public class RestService : IRestService
 
             if (isNewItem)
             {
-                Uri uri = new Uri($"{BaseUrl}/eventvenues");
+                Uri uri = new Uri($"{BaseUrl}/EventVenues");
                 await client.PostAsync(uri, content);
             }
             else
             {
-                Uri uri = new Uri($"{BaseUrl}/eventvenues/{item.ID}");
+                Uri uri = new Uri($"{BaseUrl}/EventVenues/{item.ID}");
                 await client.PutAsync(uri, content);
             }
         }
@@ -199,7 +199,7 @@ public class RestService : IRestService
     {
         try
         {
-            Uri uri = new Uri($"{BaseUrl}/eventvenues/{id}");
+            Uri uri = new Uri($"{BaseUrl}/EventVenues/{id}");
             await client.DeleteAsync(uri);
         }
         catch (Exception ex)
@@ -217,12 +217,12 @@ public class RestService : IRestService
 
             if (isNewItem)
             {
-                Uri uri = new Uri($"{BaseUrl}/listproducts");
+                Uri uri = new Uri($"{BaseUrl}/ListProducts");
                 await client.PostAsync(uri, content);
             }
             else
             {
-                Uri uri = new Uri($"{BaseUrl}/listproducts/{item.ID}");
+                Uri uri = new Uri($"{BaseUrl}/ListProducts/{item.ID}");
                 await client.PutAsync(uri, content);
             }
         }
@@ -235,7 +235,7 @@ public class RestService : IRestService
     public async Task<List<Product>> GetListProductsAsync(int eventListId)
     {
         List<Product> items = new List<Product>();
-        Uri uri = new Uri($"{BaseUrl}/listproducts?eventListId={eventListId}"); 
+        Uri uri = new Uri($"{BaseUrl}/ListProducts/{eventListId}"); 
     
         try
         {
