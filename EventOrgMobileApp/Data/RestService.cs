@@ -9,7 +9,7 @@ public class RestService : IRestService
     HttpClient client;
 
 //se va modifica ulterior cu ip-ul si portul corespunzator
-    string BaseUrl = "https://ocalhost:5219/api/eventOrg/{0}";
+    string BaseUrl = "https://conor-unretaining-ungratefully.ngrok-free.dev";
     public List<EventTasks> Items { get; private set; }
 
     public RestService()

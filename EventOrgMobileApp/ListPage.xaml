@@ -5,82 +5,14 @@
              xmlns:eventOrganisationMobileApp="clr-namespace:EventOrgMobileApp"
              x:Class="EventOrgMobileApp.ListPage">
     <Grid Margin="20" RowSpacing="10">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" /> <RowDefinition Height="Auto" /> <RowDefinition Height="Auto" /> <RowDefinition Height="Auto" /> <RowDefinition Height="Auto" /> <RowDefinition Height="*" />    </Grid.RowDefinitions>
-
-        <Editor Grid.Row="0"
-                Placeholder="Enter description..."
-                Text="{Binding Description}"
-                HeightRequest="60"
-                BackgroundColor="#F5F5F5"
-                TextColor="Black">
-            <Editor.Behaviors>
-                <eventOrganisationMobileApp:ValidationBehaviour />
-            </Editor.Behaviors>
-        </Editor>
-
-        <StackLayout Grid.Row="1" Spacing="5">
-            <Label Text="Select Event Venue:" FontSize="12" TextColor="Gray"/>
-            
-            <Picker x:Name="EventPicker" 
-                    Title="Choose a venue"
-                    BackgroundColor="#E0E0E0"
-                    TextColor="Black"/>
-            
-            <Label x:Name="SelectedEventLabel"
-                   Text="No venue selected"
-                   FontSize="12"
-                   TextColor="#512BD4"
-                   FontAttributes="Italic"/>
-        </StackLayout>
-
-        <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="15">
-            <Button Text="Save List"
-                    Grid.Column="0"
-                    BackgroundColor="#512BD4"
-                    TextColor="White"
-                    CornerRadius="8"
-                    Clicked="OnSaveButtonClicked" />
-            
-            <Button Text="Delete List"
-                    Grid.Column="1"
-                    BackgroundColor="#D32F2F"
-                    TextColor="White"
-                    CornerRadius="8"
-                    Clicked="OnDeleteButtonClicked"/>
-        </Grid>
-
-        <Button Grid.Row="3"
-                Text="Add/Choose Item"
-                BackgroundColor="#4CAF50"
-                TextColor="White"
-                CornerRadius="8"
-                HeightRequest="50"
-                Clicked="OnChooseButtonClicked"/>
-
-        <Label Grid.Row="4" 
-               Text="Tasks in list:" 
-               FontAttributes="Bold" 
-               FontSize="18" 
-               Margin="0,5,0,0"/>
-
-        <ListView Grid.Row="5"
-                  x:Name="listView"
-                  HasUnevenRows="True"
-                  SeparatorVisibility="Default"
-                  BackgroundColor="Transparent">
-            <ListView.ItemTemplate>
-                <DataTemplate>
-                    <ViewCell>
-                        <StackLayout Padding="10" Orientation="Horizontal">
-                            <Label Text="{Binding Description}" 
-                                   FontSize="16" 
-                                   VerticalOptions="Center"/>
-                        </StackLayout>
-                    </ViewCell>
-                </DataTemplate>
-            </ListView.ItemTemplate>
-        </ListView>
-
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Button Text="Save"
+                Clicked="OnSaveButtonClicked" />
+        <Button Grid.Column="1"
+                Text="Delete"
+                Clicked="OnDeleteButtonClicked"/>
     </Grid>
 </ContentPage>
