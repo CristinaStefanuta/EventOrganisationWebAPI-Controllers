@@ -9,7 +9,7 @@ public class RestService : IRestService
     HttpClient client;
 
 //se va modifica ulterior cu ip-ul si portul corespunzator
-    string BaseUrl = "https://conor-unretaining-ungratefully.ngrok-free.dev";
+    string BaseUrl = "http://localhost:5296/";
     public List<EventTasks> Items { get; private set; }
 
     public RestService()
@@ -43,7 +43,7 @@ public class RestService : IRestService
 
     public async Task SaveEventTasksAsync(EventTasks item, bool isNewItem = true)
     {
-        Uri uri = new Uri(string.Format(BaseUrl, string.Empty));
+        Uri uri = new Uri(BaseUrl + "api/EventsTasks");
         try
         {
             string json = JsonConvert.SerializeObject(item);
