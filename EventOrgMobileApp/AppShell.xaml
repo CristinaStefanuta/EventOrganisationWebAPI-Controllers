@@ -9,6 +9,22 @@
     <ShellContent
         Title="Home"
         ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+        Route="MainPage" 
+        />
+    
+    <ShellContent
+        Title="My Event Lists"
+        ContentTemplate="{DataTemplate local:ListEntryPage}"
+    />
+    
+    <ShellContent
+        Title="My Event Venues"
+        ContentTemplate="{DataTemplate local:EventEntryPage}"
+    />
+    
+    <ShellContent
+        Title="About"
+        ContentTemplate="{DataTemplate local:AboutPage}"
+    />
 
 </Shell>

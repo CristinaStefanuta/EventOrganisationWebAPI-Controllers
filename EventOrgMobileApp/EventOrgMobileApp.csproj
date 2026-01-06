@@ -19,7 +19,8 @@
         <SingleProject>true</SingleProject>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
-
+        <CodesignKey></CodesignKey>
+        <CodesignProvision></CodesignProvision>
         <!-- Display name -->
         <ApplicationTitle>EventOrgMobileApp</ApplicationTitle>
 

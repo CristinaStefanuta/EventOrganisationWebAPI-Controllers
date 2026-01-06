@@ -9,7 +9,6 @@ public partial class App : Application
     {
         InitializeComponent();
         Database = new EventTasksDatabase(new RestService());
-        MainPage = new NavigationPage(new ListEntryPage());
     }
 
     protected override Window CreateWindow(IActivationState? activationState)

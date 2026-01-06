@@ -2,17 +2,59 @@
 
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:eventOrganisationMobileApp="clr-namespace:EventOrgMobileApp"
+             xmlns:eventOrgMobileApp="clr-namespace:EventOrgMobileApp"
              x:Class="EventOrgMobileApp.ListPage">
-    <Grid Margin="20" RowSpacing="10">
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*" />
-            <ColumnDefinition Width="*" />
-        </Grid.ColumnDefinitions>
-        <Button Text="Save"
-                Clicked="OnSaveButtonClicked" />
-        <Button Grid.Column="1"
-                Text="Delete"
-                Clicked="OnDeleteButtonClicked"/>
-    </Grid>
+    <VerticalStackLayout Margin="20" Spacing="20">
+        <Entry Placeholder="Event Title" Text="{Binding Description}" />
+
+        <Grid ColumnSpacing="10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Button Grid.Row="1" Text="Save" Clicked="OnSaveButtonClicked" />
+            <Button Grid.Row="1" Grid.Column="1" Text="Delete" Clicked="OnDeleteButtonClicked"/>
+            
+            <Button Grid.Row="1" Grid.Column="2"
+                                Text="Add/Choose Item"
+                                BackgroundColor="#4CAF50"
+                                TextColor="White"
+                                CornerRadius="8"
+                                HeightRequest="50"
+                                Clicked="OnChooseButtonClicked"/>
+            
+            <Label Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3"
+                   Text="Tasks in list:" 
+                   FontAttributes="Bold" 
+                   FontSize="18" 
+                   Margin="0,5,0,0"/>
+
+            <ListView Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="3"
+                      x:Name="listView"
+                      HasUnevenRows="True"
+                      SeparatorVisibility="Default"
+                      BackgroundColor="Transparent">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <ViewCell>
+                            <StackLayout Padding="10" Orientation="Horizontal">
+                                <Label Text="{Binding Description}" 
+                                       FontSize="16" 
+                                       VerticalOptions="Center"/>
+                            </StackLayout>
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+
+            
+        </Grid>
+    </VerticalStackLayout>
 </ContentPage>

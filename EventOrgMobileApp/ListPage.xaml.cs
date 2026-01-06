@@ -26,4 +26,21 @@ public partial class ListPage : ContentPage
         await App.Database.DeleteEventTasksAsync(elist);
         await Navigation.PopAsync();
     }
+    
+    async void OnChooseButtonClicked(object sender, EventArgs e)
+    {
+        var eventList = (EventTasks)this.BindingContext;
+
+        await Navigation.PushAsync(new ProductPage(eventList));
+    }
+    
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+    
+        var items = await App.Database.GetEventsAsync();
+    
+        var eventl = (EventTasks)BindingContext;
+        listView.ItemsSource = await App.Database.GetListProductsAsync(eventl.ID);
+    }
 }

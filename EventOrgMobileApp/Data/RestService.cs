@@ -8,8 +8,7 @@ public class RestService : IRestService
 {
     HttpClient client;
 
-//se va modifica ulterior cu ip-ul si portul corespunzator
-    string BaseUrl = "http://localhost:5296/api";
+    string BaseUrl = "https://conor-unretaining-ungratefully.ngrok-free.dev/api";
     public List<EventTasks> Items { get; private set; }
 
     public RestService()
