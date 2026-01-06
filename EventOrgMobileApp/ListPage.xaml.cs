@@ -41,6 +41,7 @@ public partial class ListPage : ContentPage
         var items = await App.Database.GetEventsAsync();
     
         var eventl = (EventTasks)BindingContext;
+        
         listView.ItemsSource = await App.Database.GetListProductsAsync(eventl.ID);
     }
 }
